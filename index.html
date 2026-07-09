@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scuba - Setor Gmail</title>
+    <!-- Tailwind & Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Identity Services Library -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-cyan-500/30">
+
+    <!-- Screen 1: Halaman Login (Muncul Pertama Kali) -->
+    <div id="loginScreen" class="fixed inset-0 z-[100] bg-[#070a12] flex flex-col justify-center items-center px-4">
+        <div class="bg-[#111827]/80 border border-slate-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center backdrop-blur-md">
+            <div class="flex justify-center items-center space-x-2 mb-4">
+                <i class="fa-solid fa-mask-snorkel text-cyan-400 text-3xl animate-pulse"></i>
+                <span class="text-3xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">SCUBA</span>
+            </div>
+            <p class="text-slate-400 text-sm mb-6">Silahkan masuk menggunakan akun Google Anda untuk melanjutkan setoran Gmail.</p>
+            
+            <!-- Tombol Login Google Custom Statis -->
+            <button onclick="handleCredentialResponse()" class="w-full bg-white text-slate-900 font-medium py-3 px-4 rounded-xl transition duration-200 shadow-lg hover:bg-slate-100 flex items-center justify-center gap-3 text-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12 5.04c1.64 0 3.12.56 4.28 1.67l3.2-3.2C17.52 1.58 14.94 1 12 1 7.24 1 3.2 3.74 1.24 7.74l3.77 2.92c.9-2.7 3.42-4.62 7-4.62z"/>
+                    <path fill="#4285F4" d="M23.45 12.27c0-.82-.07-1.6-.2-2.36H12v4.51h6.43c-.28 1.44-1.09 2.66-2.32 3.49l3.6 2.79c2.1-1.94 3.31-4.79 3.31-8.43z"/>
+                    <path fill="#FBBC05" d="M5.01 10.66c-.24-.72-.37-1.49-.37-2.28s.13-1.56.37-2.28L1.24 3.18C.44 4.79 0 6.59 0 8.5s.44 3.71 1.24 5.32l3.77-3.16z"/>
+                    <path fill="#34A853" d="M12 23c3.24 0 5.97-1.07 7.96-2.91l-3.6-2.79c-1.01.68-2.3 1.09-3.96 1.09-3.58 0-6.1-1.92-7-4.62L1.24 16.7C3.2 20.71 7.24 23 12 23z"/>
+                </svg>
+                Masuk dengan Google
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Dashboard Utama (Awalnya Tersembunyi) -->
+    <div id="mainDashboard" class="hidden flex-col justify-between min-h-screen">
+        <!-- Header / Navbar -->
+        <header class="border-b border-slate-800/80 bg-[#0b0f19]/80 backdrop-blur sticky top-0 z-50">
+            <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-mask-snorkel text-cyan-400 text-2xl"></i>
+                    <span class="text-xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">SCUBA</span>
+                </div>
+                <span class="bg-cyan-500/10 text-cyan-400 text-xs px-3 py-1 rounded-full font-medium border border-cyan-500/20">
+                    Rate: Rp 2.500 / Akun
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow flex flex-col justify-center">
+            <div class="bg-[#111827]/40 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl backdrop-blur-sm max-w-4xl mx-auto w-full my-4">
+                
+                <div class="text-center mb-6">
+                    <h1 class="text-2xl font-bold mb-2">Setor Gmail Hasilan Kamu</h1>
+                    <p class="text-slate-400 text-sm">Proses cepat, langsung terhubung ke WhatsApp Admin Scuba.</p>
+                    <a href="https://whatsapp.com/channel/0029Vb88e7vDzgTLJ5kMrW0B" target="_blank" class="text-xs text-cyan-400 hover:text-cyan-300 hover:underline mt-2 inline-block transition">
+                        <i class="fa-brands fa-whatsapp"></i> Gabung Channel Update Rate
+                    </a>
+                </div>
+
+                <!-- Aturan / Rules -->
+                <div class="bg-amber-500/5 border border-amber-500/10 rounded-xl p-4 mb-6">
+                    <h4 class="text-amber-400 font-bold text-sm mb-2 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation"></i> RULES / ATURAN SETOR:
+                    </h4>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                        <li>Email yang disetor wajib <span class="text-amber-400 font-medium">Fresh</span> (Baru dibuat) & Umur email minimal 18 tahun.</li>
+                        <li>Akun <span class="text-amber-400 font-medium">tidak boleh</span> didaftarkan dengan nomor / terkait nomor hp.</li>
+                        <li>Nama Gmail <span class="text-cyan-400 font-medium">Bebas</span>.</li>
+                        <li>Password wajib: <code class="bg-[#070a12] text-cyan-400 px-1.5 py-0.5 rounded font-mono border border-slate-800">aass1122</code></li>
+                    </ul>
+                </div>
+
+                <!-- Info Rate & Metode -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-[#070a12]/80 p-4 rounded-xl border border-slate-800 text-center">
+                        <span class="text-xs text-slate-500 block mb-1">RATE SCUBA</span>
+                        <span class="text-xl font-bold text-emerald-400">Rp 2.500</span>
+                    </div>
+                    <div class="bg-[#070a12]/80 p-4 rounded-xl border border-slate-800 text-center flex flex-col justify-center items-center">
+                        <span class="text-xs text-slate-500 block mb-1">METODE PEMBAYARAN</span>
+                        <span class="text-md font-bold text-sky-400 flex items-center gap-1">
+                            <i class="fa-solid fa-wallet text-xs"></i> DANA WAJIB
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Form Setor -->
+                <form id="scubaForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Format Setoran (Gmail | Sandi | Pemulihan)</label>
+                        <textarea 
+                            id="scubaGmail"
+                            rows="6" 
+                            class="w-full bg-[#070a12] border border-slate-800 rounded-xl p-3 text-slate-200 placeholder-slate-700 focus:outline-none focus:border-cyan-500/50 font-mono text-sm transition"
+                            placeholder="contohgmail@gmail.com|aass1122|pemulihan@gmail.com"
+                            required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Nomor DANA</label>
+                            <input type="number" id="scubaNoDana" class="w-full bg-[#070a12] border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-cyan-500/50 transition" placeholder="08xxxxxxxxxx" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Nama Akun DANA</label>
+                            <input type="text" id="scubaNamaDana" class="w-full bg-[#070a12] border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-cyan-500/50 transition" placeholder="Nama Lengkap" required>
+                        </div>
+                    </div>
+
+                    <!-- Live Hitung Otomatis -->
+                    <div class="bg-cyan-950/20 border border-cyan-800/30 rounded-xl p-4 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs text-cyan-400 block">Total Akun</span>
+                            <span id="scubaTotalAkun" class="text-lg font-bold">0 Akun</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-cyan-400 block">Total Cair</span>
+                            <span id="scubaTotalEstimasi" class="text-lg font-bold text-emerald-400">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-200 shadow-lg shadow-cyan-500/10 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Setoran ke Admin
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-800/60 py-4 text-center text-xs text-slate-600">
+            &copy; 2026 Scuba Platform. All rights reserved.
+        </footer>
+    </div>
+
+    <!-- Script Logika Web -->
+    <script>
+        // Fungsi simulasi Login Google langsung lolos ke dashboard
+        function handleCredentialResponse() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            const mainDash = document.getElementById('mainDashboard');
+            mainDash.classList.remove('hidden');
+            mainDash.classList.add('flex');
+        }
+
+        (function() {
+            const rateScuba = 2500;
+            const inputGmail = document.getElementById('scubaGmail');
+            const txtTotalAkun = document.getElementById('scubaTotalAkun');
+            const txtEstimasi = document.getElementById('scubaTotalEstimasi');
+            const formScuba = document.getElementById('scubaForm');
+            
+            const WHATSAPP_ADMIN = "6287893770349"; 
+
+            function hitungUlang() {
+                const isiTeks = inputGmail.value.trim();
+                const barisAkun = isiTeks.split('\n').filter(line => line.trim() !== "");
+                const totalAkun = barisAkun.length;
+                const totalDuit = totalAkun * rateScuba;
+
+                txtTotalAkun.innerText = `${totalAkun} Akun`;
+                txtEstimasi.innerText = `Rp ${totalDuit.toLocaleString('id-ID')}`;
+            }
+
+            inputGmail.addEventListener('input', hitungUlang);
+
+            formScuba.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const listGmail = inputGmail.value.trim();
+                const noDana = document.getElementById('scubaNoDana').value;
+                const namaDana = document.getElementById('scubaNamaDana').value;
+                const barisAkun = listGmail.split('\n').filter(line => line.trim() !== "");
+                const totalAkun = barisAkun.length;
+                const totalDuit = totalAkun * rateScuba;
+
+                const templatePesan = `*[ SETORAN GMAIL SCUBA ]*%n%n` +
+                                     `• Jumlah: ${totalAkun} Akun%n` +
+                                     `• Total Cair: Rp ${totalDuit.toLocaleString('id-ID')}%n%n` +
+                                     `*DATA REKENING DANA*%n` +
+                                     `• Nomor: ${noDana}%n` +
+                                     `• Atas Nama: ${namaDana}%n%n` +
+                                     `*LIST AKUN:*%n${listGmail}`;
+
+                window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(templatePesan.replace(/%n/g, '\n'))}`, '_blank');
+            });
+        })();
+    </script>
+</body>
+</html>
